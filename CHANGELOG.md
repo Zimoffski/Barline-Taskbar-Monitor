@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.4.2
+
+### Changed
+- The installer shows the full name “Barline Taskbar Monitor” (in Russian “Barline — монитор панели задач”) in its window title, and the setup file is called Barline-Taskbar-Monitor-<version>-Setup.exe.
+
 ## 3.4.1
 
 ### Changed

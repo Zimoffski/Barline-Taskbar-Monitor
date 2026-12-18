@@ -44,7 +44,7 @@ Barline остаётся поверх любых окон — даже полн�
 
 ## Скачать
 
-Скачайте установщик в разделе [Releases](https://github.com/Zimoffski/Barline-Taskbar-Monitor/releases/latest) и запустите `Barline-<версия>-Setup.exe`.
+Скачайте установщик в разделе [Releases](https://github.com/Zimoffski/Barline-Taskbar-Monitor/releases/latest) и запустите `Barline-Taskbar-Monitor-<версия>-Setup.exe`.
 
 Установщик:
 
@@ -104,7 +104,7 @@ cd Barline-Taskbar-Monitor
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Release.ps1
 ```
 
-Скрипт скачивает PresentMon и установщик PawnIO с официальных релизов, сверяет закреплённые SHA-256 и подписи, проверяет форматирование кода, публикует программу и собирает `Barline-<версия>-Setup.exe` в папке репозитория.
+Скрипт скачивает PresentMon и установщик PawnIO с официальных релизов, сверяет закреплённые SHA-256 и подписи, проверяет форматирование кода, публикует программу и собирает `Barline-Taskbar-Monitor-<версия>-Setup.exe` в папке репозитория.
 
 Для разработки достаточно `dotnet build`. Чтобы работал FPS, один раз запустите `scripts\Get-Dependencies.ps1`.
 

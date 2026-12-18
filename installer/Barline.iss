@@ -9,9 +9,10 @@
 
 [Setup]
 AppId={{BC8A7C84-58E7-4927-A48E-37718130DE51}
-AppName={#AppName}
+; The installer shows the full name; folders, registry and the exe stay "Barline".
+AppName={cm:AppDisplayName}
 AppVersion={#AppVersion}
-AppVerName={#AppName} {#AppVersion}
+AppVerName={cm:AppDisplayName} {#AppVersion}
 AppPublisher={#AppPublisher}
 AppCopyright=© 2026 {#AppPublisher}
 AppComments=Компактный монитор CPU, GPU, RAM, FPS и сети для панели задач Windows.
@@ -25,7 +26,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.19041
 PrivilegesRequired=admin
 OutputDir=..
-OutputBaseFilename={#AppName}-{#AppVersion}-Setup
+OutputBaseFilename={#AppName}-Taskbar-Monitor-{#AppVersion}-Setup
 SetupIconFile=..\Assets\Barline.ico
 UninstallDisplayIcon={app}\{#AppExecutable}
 UninstallDisplayName={cm:AppDisplayName}
@@ -51,7 +52,7 @@ CloseApplications=no
 RestartApplications=no
 VersionInfoVersion={#AppVersion}.0
 VersionInfoCompany={#AppPublisher}
-VersionInfoDescription=Установщик {#AppName}
+VersionInfoDescription={#AppName} Taskbar Monitor Setup
 VersionInfoProductName={#AppName}
 VersionInfoProductVersion={#AppVersion}
 
@@ -64,6 +65,7 @@ Name: "desktopicon"; Description: "{cm:DesktopIconTask}"; Flags: checkedonce
 
 [Messages]
 ; Short wording instead of the generic wizard texts.
+russian.SetupWindowTitle=%1
 russian.WizardSelectTasks=Параметры
 russian.SelectTasksDesc=Перед установкой Barline
 russian.SelectTasksLabel2=Barline показывает загрузку CPU, GPU и памяти, сеть и FPS прямо на панели задач.
@@ -71,6 +73,7 @@ russian.FinishedHeadingLabel=Barline установлен
 russian.FinishedLabelNoIcons=Строка мониторинга появится на панели задач рядом с треем. Управление — через значок в трее.
 russian.FinishedLabel=Строка мониторинга появится на панели задач рядом с треем. Управление — через значок в трее.
 russian.ClickFinish=
+english.SetupWindowTitle=%1 Setup
 english.WizardSelectTasks=Options
 english.SelectTasksDesc=Before installing Barline
 english.SelectTasksLabel2=Barline shows CPU, GPU and memory load, network and FPS right on the taskbar.

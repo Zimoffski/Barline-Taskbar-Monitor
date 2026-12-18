@@ -44,7 +44,7 @@ Behind it can be anything: a dark game scene, a bright sky, a white document. Fi
 
 ## Download
 
-Get the installer from [Releases](https://github.com/Zimoffski/Barline-Taskbar-Monitor/releases/latest) and run `Barline-<version>-Setup.exe`.
+Get the installer from [Releases](https://github.com/Zimoffski/Barline-Taskbar-Monitor/releases/latest) and run `Barline-Taskbar-Monitor-<version>-Setup.exe`.
 
 The installer:
 
@@ -104,7 +104,7 @@ cd Barline-Taskbar-Monitor
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Release.ps1
 ```
 
-The script downloads PresentMon and the PawnIO installer from their official releases, verifies the pinned SHA-256 checksums and signatures, checks code formatting, publishes the app and builds `Barline-<version>-Setup.exe` in the repository folder.
+The script downloads PresentMon and the PawnIO installer from their official releases, verifies the pinned SHA-256 checksums and signatures, checks code formatting, publishes the app and builds `Barline-Taskbar-Monitor-<version>-Setup.exe` in the repository folder.
 
 For development, `dotnet build` is enough. Run `scripts\Get-Dependencies.ps1` once if you also want FPS measurement.
 

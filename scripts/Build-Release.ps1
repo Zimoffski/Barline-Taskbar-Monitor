@@ -13,7 +13,7 @@ $version = ([xml](Get-Content -LiteralPath $projectFile -Raw)).Project.PropertyG
 if (-not $version) {
     throw 'The <Version> property is missing in Barline.csproj.'
 }
-$setupOutput = Join-Path $projectRoot "Barline-$version-Setup.exe"
+$setupOutput = Join-Path $projectRoot "Barline-Taskbar-Monitor-$version-Setup.exe"
 
 Push-Location $projectRoot
 try {
