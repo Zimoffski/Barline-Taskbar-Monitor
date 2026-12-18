@@ -2,7 +2,7 @@
   <img src="docs/images/logo.png" width="96" height="96" alt="Логотип Barline">
 </p>
 
-<h1 align="center">Barline</h1>
+<h1 align="center">Barline — монитор панели задач</h1>
 
 <p align="center">
   Загрузка CPU, GPU, памяти, сеть и FPS — поверх всего, даже полноэкранных игр и фильмов.<br>
@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Zimoffski/Barline/releases/latest"><img alt="Последний релиз" src="https://img.shields.io/github/v/release/Zimoffski/Barline?label=release"></a>
+  <a href="https://github.com/Zimoffski/Barline-Taskbar-Monitor/releases/latest"><img alt="Последний релиз" src="https://img.shields.io/github/v/release/Zimoffski/Barline-Taskbar-Monitor?label=release"></a>
   <a href="LICENSE"><img alt="Лицензия MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <img alt="Windows 10 и 11, x64" src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4">
-  <a href="https://github.com/Zimoffski/Barline/actions/workflows/build.yml"><img alt="Сборка" src="https://github.com/Zimoffski/Barline/actions/workflows/build.yml/badge.svg"></a>
+  <a href="https://github.com/Zimoffski/Barline-Taskbar-Monitor/actions/workflows/build.yml"><img alt="Сборка" src="https://github.com/Zimoffski/Barline-Taskbar-Monitor/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
 <p align="center"><a href="README.md">English version</a></p>
@@ -35,7 +35,7 @@ Barline остаётся поверх любых окон — даже полн�
 
 ## Возможности
 
-- **Загрузка CPU, GPU и памяти** и температуры CPU и GPU. Температура становится оранжевой от 70° и красной от 85°.
+- **Загрузка CPU, GPU и памяти** и температуры CPU и GPU. Высокие значения становятся оранжевыми, затем красными: температура от 70° и 85°, загрузка CPU и GPU от 80% и 95%, память от 80% и 90%.
 - **FPS активного приложения** — игры, браузера, видеоплеера. Измеряется через Intel PresentMon, в игру ничего не внедряется.
 - **Сетевой трафик** в Мбит/с, сначала входящий, по физическому адаптеру: VPN-туннели не искажают значения.
 - **Выглядит как часть Windows**: системный шрифт часов и трея, монохромные иконки, прозрачный фон, светлая и тёмная панель задач.
@@ -44,7 +44,7 @@ Barline остаётся поверх любых окон — даже полн�
 
 ## Скачать
 
-Скачайте установщик в разделе [Releases](https://github.com/Zimoffski/Barline/releases/latest) и запустите `Barline-<версия>-Setup.exe`.
+Скачайте установщик в разделе [Releases](https://github.com/Zimoffski/Barline-Taskbar-Monitor/releases/latest) и запустите `Barline-<версия>-Setup.exe`.
 
 Установщик:
 
@@ -99,8 +99,8 @@ Barline — небольшое прозрачное окно .NET 8 WPF, зак�
 Нужны: Windows 10/11 x64, [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), [Inno Setup 6.6+](https://jrsoftware.org/isdl.php).
 
 ```powershell
-git clone https://github.com/Zimoffski/Barline.git
-cd Barline
+git clone https://github.com/Zimoffski/Barline-Taskbar-Monitor.git
+cd Barline-Taskbar-Monitor
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Release.ps1
 ```
 
@@ -114,7 +114,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Release.ps1
 
 ## Участие
 
-Ошибки и идеи — в [Issues](https://github.com/Zimoffski/Barline/issues). Если вопрос про датчики, приложите отчёт из **Диагностика датчиков…**. Уязвимости — см. [SECURITY.md](SECURITY.md).
+Ошибки и идеи — в [Issues](https://github.com/Zimoffski/Barline-Taskbar-Monitor/issues). Если вопрос про датчики, приложите отчёт из **Диагностика датчиков…**. Уязвимости — см. [SECURITY.md](SECURITY.md).
 
 ## Лицензия
 

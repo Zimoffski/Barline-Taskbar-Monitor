@@ -78,7 +78,7 @@ internal sealed class TrayIconController : IDisposable
         _notifyIcon = new Forms.NotifyIcon
         {
             Icon = TrayIconFactory.Create(ThemeService.IsLightTaskbar()),
-            Text = $"{AppConstants.ProductName} — {Strings.TrayTooltip}",
+            Text = Strings.ProductDisplayName,
             ContextMenuStrip = _menu,
             Visible = true
         };
@@ -119,7 +119,7 @@ internal sealed class TrayIconController : IDisposable
     public void NotifyAlreadyRunning()
     {
         _window.SetPanelVisible(true);
-        ShowBalloon(AppConstants.ProductName, Strings.AlreadyRunning);
+        ShowBalloon(Strings.ProductDisplayName, Strings.AlreadyRunning);
     }
 
     private void OnSnapshotUpdated(object? sender, MetricsSnapshot snapshot)

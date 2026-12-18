@@ -2,7 +2,7 @@
   <img src="docs/images/logo.png" width="96" height="96" alt="Barline logo">
 </p>
 
-<h1 align="center">Barline</h1>
+<h1 align="center">Barline Taskbar Monitor</h1>
 
 <p align="center">
   CPU, GPU, RAM, network and FPS — on top of everything, even fullscreen games and movies.<br>
@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Zimoffski/Barline/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Zimoffski/Barline?label=release"></a>
+  <a href="https://github.com/Zimoffski/Barline-Taskbar-Monitor/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Zimoffski/Barline-Taskbar-Monitor?label=release"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <img alt="Windows 10 and 11, x64" src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4">
-  <a href="https://github.com/Zimoffski/Barline/actions/workflows/build.yml"><img alt="Build" src="https://github.com/Zimoffski/Barline/actions/workflows/build.yml/badge.svg"></a>
+  <a href="https://github.com/Zimoffski/Barline-Taskbar-Monitor/actions/workflows/build.yml"><img alt="Build" src="https://github.com/Zimoffski/Barline-Taskbar-Monitor/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
 <p align="center"><a href="README.ru.md">Русская версия</a></p>
@@ -35,7 +35,7 @@ Behind it can be anything: a dark game scene, a bright sky, a white document. Fi
 
 ## Features
 
-- **CPU, GPU and RAM load** with CPU and GPU temperatures. Temperatures turn orange from 70° and red from 85°.
+- **CPU, GPU and RAM load** with CPU and GPU temperatures. Values turn orange and then red when they get high: temperatures from 70° and 85°, CPU and GPU load from 80% and 95%, RAM from 80% and 90%.
 - **FPS of the active app** — games, browsers, video players — measured with Intel PresentMon, without injecting anything into the game.
 - **Network traffic** in Mbit/s, download first, from the physical adapter (VPN tunnels do not distort it).
 - **Looks like part of Windows**: the system font of the clock and tray, monochrome icons, transparent background, light and dark taskbar.
@@ -44,7 +44,7 @@ Behind it can be anything: a dark game scene, a bright sky, a white document. Fi
 
 ## Download
 
-Get the installer from [Releases](https://github.com/Zimoffski/Barline/releases/latest) and run `Barline-<version>-Setup.exe`.
+Get the installer from [Releases](https://github.com/Zimoffski/Barline-Taskbar-Monitor/releases/latest) and run `Barline-<version>-Setup.exe`.
 
 The installer:
 
@@ -99,8 +99,8 @@ Barline is a small .NET 8 WPF overlay window attached to the taskbar. Sensors ar
 Requirements: Windows 10/11 x64, [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), [Inno Setup 6.6+](https://jrsoftware.org/isdl.php).
 
 ```powershell
-git clone https://github.com/Zimoffski/Barline.git
-cd Barline
+git clone https://github.com/Zimoffski/Barline-Taskbar-Monitor.git
+cd Barline-Taskbar-Monitor
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Release.ps1
 ```
 
@@ -114,7 +114,7 @@ For development, `dotnet build` is enough. Run `scripts\Get-Dependencies.ps1` on
 
 ## Contributing
 
-Bug reports and ideas are welcome in [Issues](https://github.com/Zimoffski/Barline/issues). Please attach the report from **Sensor diagnostics…** for anything related to sensors. Security issues: see [SECURITY.md](SECURITY.md).
+Bug reports and ideas are welcome in [Issues](https://github.com/Zimoffski/Barline-Taskbar-Monitor/issues). Please attach the report from **Sensor diagnostics…** for anything related to sensors. Security issues: see [SECURITY.md](SECURITY.md).
 
 ## License
 

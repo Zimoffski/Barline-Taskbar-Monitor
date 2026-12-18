@@ -66,6 +66,9 @@ internal sealed class MainWindow : Window
     private bool _hiddenForFullscreen;
     private double? _cpuTemperatureC;
     private double? _gpuTemperatureC;
+    private double? _cpuLoadPercent;
+    private double? _gpuLoadPercent;
+    private double? _memoryLoadPercent;
     private ForegroundTone _adaptiveTone;
     private bool _panelRequestedVisible = true;
     private bool _alwaysOnTop;
@@ -421,6 +424,9 @@ internal sealed class MainWindow : Window
     {
         _cpuTemperatureC = snapshot.CpuTemperatureC;
         _gpuTemperatureC = snapshot.GpuTemperatureC;
+        _cpuLoadPercent = snapshot.CpuLoadPercent;
+        _gpuLoadPercent = snapshot.GpuLoadPercent;
+        _memoryLoadPercent = snapshot.MemoryLoadPercent;
         SetValue(_cpuLoad, MetricsFormatter.Percent(snapshot.CpuLoadPercent));
         _cpuTemperature.Text = MetricsFormatter.Temperature(snapshot.CpuTemperatureC);
         SetValue(_gpuLoad, MetricsFormatter.Percent(snapshot.GpuLoadPercent));
@@ -428,7 +434,7 @@ internal sealed class MainWindow : Window
         SetValue(_memoryLoad, MetricsFormatter.Percent(snapshot.MemoryLoadPercent));
         SetValue(_downloadRate, MetricsFormatter.DataRate(snapshot.DownloadBytesPerSecond));
         SetValue(_uploadRate, MetricsFormatter.DataRate(snapshot.UploadBytesPerSecond));
-        UpdateTemperatureBrushes();
+        UpdateStatusBrushes();
     }
 
     private void ApplyTheme()
@@ -450,18 +456,29 @@ internal sealed class MainWindow : Window
                 GetBrushColor(_taskbarPalette.Separator));
         }
 
-        UpdateTemperatureBrushes();
+        UpdateStatusBrushes();
     }
 
-    private void UpdateTemperatureBrushes()
+    // Thresholds of the warning (yellow) and danger (red) colours.
+    private const double TemperatureWarningC = 70;
+    private const double TemperatureDangerC = 85;
+    private const double LoadWarningPercent = 80;
+    private const double LoadDangerPercent = 95;
+    private const double MemoryWarningPercent = 80;
+    private const double MemoryDangerPercent = 90;
+
+    private void UpdateStatusBrushes()
     {
-        _cpuTemperature.Foreground = GetTemperatureBrush(_cpuTemperatureC);
-        _gpuTemperature.Foreground = GetTemperatureBrush(_gpuTemperatureC);
+        _cpuTemperature.Foreground = GetStatusBrush(_cpuTemperatureC, TemperatureWarningC, TemperatureDangerC, _secondaryBrush);
+        _gpuTemperature.Foreground = GetStatusBrush(_gpuTemperatureC, TemperatureWarningC, TemperatureDangerC, _secondaryBrush);
+        _cpuLoad.Foreground = GetStatusBrush(_cpuLoadPercent, LoadWarningPercent, LoadDangerPercent, _primaryBrush);
+        _gpuLoad.Foreground = GetStatusBrush(_gpuLoadPercent, LoadWarningPercent, LoadDangerPercent, _primaryBrush);
+        _memoryLoad.Foreground = GetStatusBrush(_memoryLoadPercent, MemoryWarningPercent, MemoryDangerPercent, _primaryBrush);
     }
 
-    private Brush GetTemperatureBrush(double? temperature)
+    private Brush GetStatusBrush(double? value, double warning, double danger, Brush normal)
     {
-        if (!temperature.HasValue)
+        if (!value.HasValue)
             return _secondaryBrush;
 
         // Over arbitrary content the warning colours come from the palette made for that
@@ -472,11 +489,11 @@ internal sealed class MainWindow : Window
                 ? ThemeService.DarkTaskbar
                 : ThemeService.LightTaskbar;
 
-        if (temperature.Value >= 85)
+        if (value.Value >= danger)
             return palette.Danger;
-        if (temperature.Value >= 70)
+        if (value.Value >= warning)
             return palette.Warning;
-        return _secondaryBrush;
+        return normal;
     }
 
     private void UpdateContrastSampling()
@@ -523,7 +540,7 @@ internal sealed class MainWindow : Window
         _adaptiveTone = tone.Value;
         var color = tone.Value == ForegroundTone.Light ? Colors.White : Colors.Black;
         SetForegroundColors(color, color, color);
-        UpdateTemperatureBrushes();
+        UpdateStatusBrushes();
     }
 
     private void SetForegroundColors(

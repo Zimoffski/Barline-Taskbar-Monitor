@@ -14,7 +14,9 @@ internal static class Strings
 
     private static string T(string english, string russian) => Russian ? russian : english;
 
-    public static string TrayTooltip => T("system monitor", "системный монитор");
+    // The full name: "Barline" alone does not say what the program is.
+    public static string ProductDisplayName =>
+        T($"{AppConstants.ProductName} Taskbar Monitor", $"{AppConstants.ProductName} — монитор панели задач");
     public static string MenuRunning => T("System monitor is running", "Системный монитор работает");
     public static string MenuShowPanel => T("Show panel", "Показать панель");
     public static string MenuHidePanel => T("Hide panel", "Скрыть панель");

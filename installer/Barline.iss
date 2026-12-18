@@ -28,6 +28,7 @@ OutputDir=..
 OutputBaseFilename={#AppName}-{#AppVersion}-Setup
 SetupIconFile=..\Assets\Barline.ico
 UninstallDisplayIcon={app}\{#AppExecutable}
+UninstallDisplayName={cm:AppDisplayName}
 Compression=lzma2/max
 SolidCompression=yes
 ; Windows 11 look that follows the system light/dark theme, without the classic bevels.
@@ -79,6 +80,9 @@ english.FinishedLabel=The monitoring strip appears on the taskbar next to the tr
 english.ClickFinish=
 
 [CustomMessages]
+; The full name for shortcuts, the Start menu search and Apps & features.
+russian.AppDisplayName={#AppName} — монитор панели задач
+english.AppDisplayName={#AppName} Taskbar Monitor
 russian.DesktopIconTask=Создать ярлык на рабочем столе
 english.DesktopIconTask=Create a desktop shortcut
 russian.PawnIOPromptTitle=Доступ к температуре CPU
@@ -98,8 +102,8 @@ Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreve
 Source: "..\licenses\*.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExecutable}"; WorkingDir: "{app}"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExecutable}"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autoprograms}\{cm:AppDisplayName}"; Filename: "{app}\{#AppExecutable}"; WorkingDir: "{app}"
+Name: "{autodesktop}\{cm:AppDisplayName}"; Filename: "{app}\{#AppExecutable}"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#AppExecutable}"; Parameters: "--configure-sensor-access"; Flags: runhidden waituntilterminated
@@ -110,6 +114,13 @@ Filename: "{app}\{#AppExecutable}"; Description: "{cm:LaunchProgram,{#AppName}}"
 Type: filesandordirs; Name: "{autopf}\TaskbarMetrics"
 Type: files; Name: "{autoprograms}\TaskbarMetrics.lnk"
 Type: files; Name: "{autodesktop}\TaskbarMetrics.lnk"
+; Shortcuts of 3.4.0 and of the other installer language.
+Type: files; Name: "{autoprograms}\{#AppName}.lnk"
+Type: files; Name: "{autodesktop}\{#AppName}.lnk"
+Type: files; Name: "{autoprograms}\{#AppName} — монитор панели задач.lnk"
+Type: files; Name: "{autodesktop}\{#AppName} — монитор панели задач.lnk"
+Type: files; Name: "{autoprograms}\{#AppName} Taskbar Monitor.lnk"
+Type: files; Name: "{autodesktop}\{#AppName} Taskbar Monitor.lnk"
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\logs"

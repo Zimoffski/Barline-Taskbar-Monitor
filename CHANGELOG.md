@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.1
+
+### Changed
+- CPU and GPU load turn orange from 80% and red from 95%; memory load from 80% and 90%. Temperatures keep their thresholds of 70 °C and 85 °C.
+- The full name “Barline Taskbar Monitor” (in Russian “Barline — монитор панели задач”) is used for the Start menu, the desktop shortcut, Apps & features and the tray tooltip.
+
 ## 3.4.0 — first public release
 
 ### Security
